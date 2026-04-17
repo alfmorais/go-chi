@@ -1,30 +1,32 @@
-package main
+package productdb
 
-import "fmt"
+import (
+	"fmt"
+	"go-chi/internal/product/productdomain/productentities"
+)
 
-var memoryDb map[string]*Product
+var Memory map[string]*productentities.Product
 
-func BuildDb() {
+func Build() {
 	startProducts := make(map[string]string)
-	startProducts["Camisa de Jiu Jitsu"] = "clothing"
+	startProducts["Camisa do Grêmio"] = "clothing"
 	startProducts["Capim Dourado"] = "plant"
 	startProducts["CD do Atitude 67"] = "music"
 	startProducts["Flash 165"] = "boat"
 	startProducts["Bandana Dazaranha"] = "clothing"
 	startProducts["Motul 5w40"] = "oil"
 
-	memoryDb = make(map[string]*Product)
+	Memory = make(map[string]*productentities.Product)
 
-	index := 0
-
+	i := 0
 	for product, productType := range startProducts {
-		id := fmt.Sprintf("%d", index)
-		memoryDb[id] = &Product{
+		id := fmt.Sprintf("%d", i)
+		Memory[id] = &productentities.Product{
 			ID:       id,
 			Name:     product,
 			Type:     productType,
 			Quantity: 100,
 		}
-		index++
+		i++
 	}
 }
