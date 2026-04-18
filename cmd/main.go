@@ -1,6 +1,7 @@
 package main
 
 import (
+	"go-chi/internal/docs/docshttp"
 	"go-chi/internal/product/productdb"
 	"go-chi/internal/product/producthttp"
 	"net/http"
@@ -20,6 +21,8 @@ func main() {
 	r.Post("/products", producthttp.CreateProductHandler)
 	r.Put("/products/{id}", producthttp.UpdateProductHandler)
 	r.Delete("/products/{id}", producthttp.DeleteProductHandler)
+
+	r.Get("/docs", docshttp.BrunoAutomaticDocs)
 
 	http.ListenAndServe(":8081", r)
 }
