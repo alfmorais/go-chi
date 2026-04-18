@@ -1,0 +1,157 @@
+definitions:
+  productentities.Product:
+    properties:
+      id:
+        example: "124"
+        type: string
+      name:
+        example: Laptop
+        type: string
+      quantity:
+        example: 100
+        type: integer
+      type:
+        example: eletronics
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /products:
+    get:
+      consumes:
+      - application/json
+      description: Returns a list of products filtered by type
+      parameters:
+      - description: Product Type
+        in: query
+        name: type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/productentities.Product'
+            type: array
+      summary: Search products by type
+      tags:
+      - products
+    post:
+      consumes:
+      - application/json
+      description: Creates a product and returns it
+      parameters:
+      - description: Product payload
+        in: body
+        name: product
+        required: true
+        schema:
+          $ref: '#/definitions/productentities.Product'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/productentities.Product'
+        "400":
+          description: invalid_body
+          schema:
+            type: string
+        "500":
+          description: internal_error
+          schema:
+            type: string
+      summary: Create a new product
+      tags:
+      - products
+  /products/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a product by ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: invalid_id
+          schema:
+            type: string
+      summary: Delete a product
+      tags:
+      - products
+    get:
+      consumes:
+      - application/json
+      description: Returns a product by its ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/productentities.Product'
+        "400":
+          description: invalid_id
+          schema:
+            type: string
+        "404":
+          description: product_not_found
+          schema:
+            type: string
+      summary: Get product by ID
+      tags:
+      - products
+    put:
+      consumes:
+      - application/json
+      description: Updates an existing product by ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Product payload
+        in: body
+        name: product
+        required: true
+        schema:
+          $ref: '#/definitions/productentities.Product'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/productentities.Product'
+        "400":
+          description: invalid_request
+          schema:
+            type: string
+        "404":
+          description: product_not_found
+          schema:
+            type: string
+      summary: Update a product
+      tags:
+      - products
+swagger: "2.0"

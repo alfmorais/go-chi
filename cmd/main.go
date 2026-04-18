@@ -1,13 +1,16 @@
 package main
 
 import (
-	"go-chi/internal/docs/docshttp"
 	"go-chi/internal/product/productdb"
 	"go-chi/internal/product/producthttp"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+
+	_ "go-chi/docs"
+
+	httpSwagger "github.com/swaggo/http-swagger"
 )
 
 func main() {
@@ -22,7 +25,7 @@ func main() {
 	r.Put("/products/{id}", producthttp.UpdateProductHandler)
 	r.Delete("/products/{id}", producthttp.DeleteProductHandler)
 
-	r.Get("/docs", docshttp.BrunoAutomaticDocs)
+	r.Get("/swagger/*", httpSwagger.WrapHandler)
 
 	http.ListenAndServe(":8081", r)
 }
